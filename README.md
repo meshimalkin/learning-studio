@@ -5,7 +5,7 @@
 | פרויקט | תיקיות |
 | --- | --- |
 | תעלומת דליפת המידע | `the-human-error/` לעמוד הפרויקט, `human-error/` למשחק |
-| HYDRO / LAB | `hydro-lab/` למעבדת הבלימה |
+| HYDRO / LAB | `hydro-lab-project/` לעמוד הפרויקט, `hydro-lab/` למעבדת הבלימה |
 
 דף הגלריה נמצא ב־`index.html`. תמונת השער של HYDRO / LAB נמצאת ב־`gallery/hydro-lab.jpg`.
 
