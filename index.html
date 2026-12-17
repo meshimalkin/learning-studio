@@ -45,8 +45,19 @@ h2{font-size:clamp(27px,2.4vw,40px);letter-spacing:-.04em;font-weight:900}
 .grid b{color:var(--gold);margin-left:10px;font:14px monospace}
 .grid img{width:100%;border-radius:14px;display:block;margin-bottom:13px;transition:transform .22s}
 .grid button:hover img{transform:translateY(-4px)}
-#about{border-top:1px solid #343b48;padding-block:44px;display:grid;grid-template-columns:1fr 2fr;gap:16px}
-#about p{max-width:62ch}
+#about{border-top:1px solid #343b48;padding-block:clamp(42px,6vw,90px);display:grid;grid-template-columns:40% 1fr;gap:8%}
+#story{font-size:clamp(36px,4.3vw,66px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 22px}
+#story span,#next{color:var(--gold)}
+#about p{max-width:60ch;font-size:clamp(17px,1.32vw,20px);line-height:1.7}
+.decisions{counter-reset:step}
+.decisions h3{font-size:clamp(21px,1.8vw,28px);margin:32px 0 6px;line-height:1.3}
+.decisions h3:first-child{margin-top:0}
+.decisions h3:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--gold);font:16px monospace;margin-left:14px}
+.sample{margin-top:18px;padding:4px 20px 16px;background:#111c30;border-inline-start:3px solid var(--gold)}
+.sample div{display:flex;align-items:center;justify-content:space-between;color:#bdc9dc;font-size:16px}
+#next{min-height:44px}#next:hover{text-decoration:underline}
+#about #clue{color:#fff8ec;line-height:1.45;min-height:2.9em}
+@media(max-width:760px){#about{gap:32px}#story br{display:none}#about #clue{min-height:4.35em}}
 footer{padding:24px 0 38px;color:#acb6cc;font-size:15px;border-top:1px solid #343b48}
 dialog{color:white;padding:0;background:none;border:none;max-width:94vw}
 dialog::backdrop{background:#040915ec}
@@ -59,7 +70,7 @@ header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15p
 .grid,#about{grid-template-columns:1fr}.grid{gap:30px}#inside{padding:28px 0 44px}.bar a{font-size:14px}
 }
 </style>
-<header><a class="logo" href="./"><svg viewBox="0 0 40 40" fill="#ffc45b" aria-hidden="true"><path d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z"/><path d="M15 13L27 20L15 27Z" fill="#101628"/></svg>Learning Studio</a><nav><a href="#inside">הצצה למשחק</a><a href="#about">אודות</a></nav></header>
+<header><a class="logo" href="./"><svg viewBox="0 0 40 40" fill="#ffc45b" aria-hidden="true"><path d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z"/><path d="M15 13L27 20L15 27Z" fill="#101628"/></svg>Learning Studio</a><nav><a href="#inside">הצצה למשחק</a><a href="#about">מאחורי המשחק</a></nav></header>
 <main>
 <div class="hero"><img src="cover.png" alt="" fetchpriority="high">
 <section><div class="copy">
@@ -75,11 +86,32 @@ header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15p
 <button><img src="gallery/02-suspects.png" alt="ארבעת החשודים במשרד"><b>02</b>תשאול החשודים</button>
 <button><img src="gallery/07-evidence.png" alt="לוח הראיות"><b>03</b>חיבור הראיות</button>
 </div></section>
-<section id="about"><h2>על הסטודיו</h2><p>אני משי מלכין, מעצבת חוויות למידה אינטראקטיביות. במשחק הזה מתרגלים איך לזהות ניסיון התחזות, לבדוק בקשה דחופה ולדווח עליה בבטחה. המשחק בעברית ופועל ישירות בדפדפן.</p></section>
+<section id="about" aria-labelledby="story">
+<div><div class="eyebrow">מאחורי המשחק · משי מלכין</div>
+<h2 id="story">למה דווקא<br> <span>חקירה בלשית?</span></h2>
+<p>רציתי שהשחקנים ירגישו לרגע כמה קל לסמוך על מייל מאדם מוכר. לכן בניתי את התסריט מהסוף. מסמך רגיש כבר דלף, ועכשיו צריך לגלות באיזה רגע אפשר היה לעצור את זה.</p>
+</div>
+<div class="decisions">
+<h3>תסריט שבנוי על פער בין עדויות</h3>
+<p>כתבתי את החקירה סביב שתי נקודות מבט. רועי קיבל בקשה דחופה שנראתה כאילו הגיעה מדני מהתמיכה. כשמציגים לדני את ההודעה, מתעוררת שאלה חדשה. אם השם נראה מוכר, מה עוד כדאי לבדוק?</p>
+<h3>איך מנגישים מושג טכני?</h3>
+<p>כדי להסביר מהו דומיין, ביקשתי מהשחקנים להשוות את החלק שאחרי הסימן @ בכתובת השולח לזה שבכתובת הארגונית. במחברת הבלש בניתי שלוש רמות של עזרה שמתעדכנות לפי הראיות שכבר נאספו. אפשר לעצור ברגע שהכיוון ברור.</p>
+<div class="sample"><div><span id="count">רמז 1 מתוך 3</span><button id="next">לרמז הבא ←</button></div><p aria-live="polite" id="clue">מי באמת שלח את המייל?</p></div>
+<h3>מהחקירה לתיבת המייל בעבודה</h3>
+<p>בסיום, השחקנים מסדרים את האירועים לפי הזמן ובוחרים איך לעצור את הדליפה. כך הם מתרגלים החלטה שיוכלו לקבל גם בעבודה — לבדוק את כתובת השולח, לאמת את הבקשה בערוץ רשמי ולדווח על ההודעה החשודה.</p>
+</div></section>
 </main>
 <footer><span dir="ltr">Learning Studio · Meshi Malkin</span><a href="#">חזרה למעלה ↑</a></footer>
 <dialog aria-label="תמונת משחק"><button autofocus>✕ סגירה</button><img alt=""></dialog>
 <script>
+const hints=['מי באמת שלח את המייל?', 'השם שמופיע ליד ההודעה הוא רק חלק מהסיפור.', 'בתיבת המייל, פתחו את ההודעה הדחופה ובדקו מה כתוב אחרי הסימן @ בכתובת השולח.'];
+let step=0;
+document.querySelector('#next').onclick=function(){
+ step=(step+1)%3;
+ document.querySelector('#count').textContent='רמז '+(step+1)+' מתוך 3';
+ document.querySelector('#clue').textContent=hints[step];
+ this.textContent=step===2?'לרמז הראשון ←':'לרמז הבא ←';
+};
 const modal=document.querySelector('dialog');
 document.querySelectorAll('.grid button').forEach(button=>button.onclick=()=>{const img=button.querySelector('img');modal.querySelector('img').src=img.src;modal.querySelector('img').alt=img.alt;modal.showModal()});
 modal.onclick=()=>modal.close();
