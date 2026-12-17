@@ -25,7 +25,9 @@ h1{font-size:clamp(44px,5.4vw,80px);line-height:1.06;letter-spacing:-.05em}
 h1 span{color:var(--gold)}
 .intro p{width:44%;max-width:42ch;font-size:clamp(18px,1.55vw,23px);line-height:1.6;color:#cbd2de;text-wrap:pretty}
 .feature{position:relative;isolation:isolate;background:#080f21;border:1px solid #293650;border-radius:24px;overflow:hidden}
-.feature img{position:absolute;left:0;top:0;height:100%;width:63%;object-fit:cover;object-position:left top;mask-image:linear-gradient(90deg,black 63%,transparent);z-index:-1}
+.feature-art{position:absolute;inset:0 auto 0 0;width:58%;mask-image:linear-gradient(to right,black 67%,transparent 92%);z-index:-1}
+.feature-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.numbers .feature-art img{object-fit:contain}
 .copy{width:50%;padding:clamp(32px,4.2vw,70px) 4.6% clamp(32px,4.2vw,70px) 0}
 .status{justify-content:flex-start;gap:10px;color:#d3dce9;font-size:16px}
 .status i{color:var(--gold);font:600 15px monospace;border-left:1px solid #566079;padding-left:12px}
@@ -35,34 +37,20 @@ h2{font-size:clamp(34px,3.7vw,57px);letter-spacing:-.04em;line-height:1.1;margin
 .actions a{padding:12px 0}
 .actions .primary{background:var(--gold);color:#10172a;font-weight:900;padding:14px 24px;border-radius:10px}
 .primary:hover{background:#ffda92}
-.feature + .feature{margin-top:22px}.hydro{--gold:#f4a563;background:#0c1720}.hydro img{object-position:center}.upcoming{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 60px}
+.feature + .feature{margin-top:22px}.hydro{--gold:#f4a563;background:#0c1720}.upcoming{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 60px}
 .future{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-radius:20px;background:#13293a;color:#92dfdb;overflow:hidden}
 .future:last-child{background:#24213d;color:#c1acf8}
 .future svg{width:44%;height:auto}
 .future b{display:block;font-size:clamp(22px,2.2vw,34px);color:#f9f6f0;margin-top:6px}
 .future small{font:16px monospace}
 footer{border-top:1px solid #293140}
-@media(max-width:980px){.copy{width:55%}.feature img{width:71%;mask-image:linear-gradient(90deg,black 38%,transparent 77%)}.actions{gap:14px}.actions .primary{padding:12px 16px}.intro{gap:3%}}
+@media(max-width:980px){.copy{width:55%}.feature-art{width:51%}.actions{gap:14px}.actions .primary{padding:12px 16px}.intro{gap:3%}}
 @media(max-width:760px){
-header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}.intro p{width:100%;margin-top:14px}.copy{width:100%;padding:0 6% 28px}.feature img{position:relative;display:block;width:100%;height:62vw;mask-image:linear-gradient(black 67%,transparent);margin-bottom:-5vw}.upcoming{grid-template-columns:1fr;gap:14px;margin:14px 0 32px}.future svg{max-width:165px}.actions{margin-top:20px;font-size:16px;gap:8px 18px}.future{padding-block:12px}.status{font-size:14px}h2{margin-top:14px;font-size:32px}.intro h1{font-size:clamp(35px,9vw,52px)}footer{font-size:14px}}
+header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}.intro p{width:100%;margin-top:14px}.copy{width:100%;padding:0 6% 28px}.feature-art{position:relative;inset:auto;width:100%;height:62vw;mask-image:linear-gradient(to bottom,black 72%,transparent);margin-bottom:-5vw}.upcoming{grid-template-columns:1fr;gap:14px;margin:14px 0 32px}.future svg{max-width:165px}.actions{margin-top:20px;font-size:16px;gap:8px 18px}.future{padding-block:12px}.status{font-size:14px}h2{margin-top:14px;font-size:32px}.intro h1{font-size:clamp(35px,9vw,52px)}footer{font-size:14px}}
 .numbers{--gold:#a9b7ff;background:#111a32;margin-bottom:clamp(32px,5vw,60px)}
 .numbers .copy{text-align:right}
 .numbers .actions .primary{background:#ffb96b}
 .numbers .actions .primary:hover{background:#ffd39c}
-.feature.numbers img{left:2%;top:50%;width:52%;height:auto;transform:translateY(-50%);mask-image:none}
-.feature.hydro img{border-radius:18px;mask-image:none}
-@media(min-width:761px){
-  .feature.hydro img{left:3%;top:50%;width:auto;height:auto;max-width:51%;max-height:calc(100% - 36px);transform:translateY(-50%);object-fit:contain;object-position:center}
-}
-@media(max-width:980px) and (min-width:761px){
-  .feature.numbers img{width:45%}
-}
-@media(max-width:760px){
-  .feature.numbers img{left:auto;top:auto;width:100%;transform:none;margin:0}
-  .numbers .copy{padding-top:12px}
-  .feature.hydro img{width:calc(100% - 32px);height:auto;margin:16px auto 0;object-fit:contain;object-position:center}
-  .hydro .copy{padding-top:16px}
-}
 </style></head>
 <body>
 <header><span>משי מלקין</span><span class="brand" dir="ltr"><svg width="30" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffc45b" fill-rule="evenodd" d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z M15 13L27 20L15 27Z"/></svg>Learning Studio</span></header>
@@ -71,7 +59,7 @@ header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}
 <p>אני משי מלקין, מעצבת חוויות למידה לעובדים. הלומדות כאן מאפשרות לתרגל קבלת החלטות, להבין תהליכים מקצועיים ולראות מה משתנה בעקבות כל פעולה.</p></div>
 <section aria-label="הלומדות שלי">
 <article class="feature">
-<img src="cover.png" alt="בלש בוחן מעטפה בזכוכית מגדלת" fetchpriority="high">
+<div class="feature-art"><img src="cover.png" alt="בלש בוחן מעטפה בזכוכית מגדלת" fetchpriority="high"></div>
 <div class="copy">
 <div class="status"><i>01</i> אבטחת מידע · משחק חקירה</div>
 <h2><a href="the-human-error/">תעלומת דליפת המידע</a></h2>
@@ -79,7 +67,7 @@ header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}
 <div class="actions"><a class="primary" href="the-human-error/">לעמוד הפרויקט ←</a><a href="human-error/">ללומדה ישירות</a></div>
 </div></article>
 <article class="feature hydro">
-<img src="gallery/hydro-lab.jpg" alt="דוושה וצילינדר המחוברים בצינור לקליפר ולדיסק הבלם" loading="lazy">
+<div class="feature-art"><img src="gallery/hydro-lab.jpg" alt="דוושה וצילינדר המחוברים בצינור לקליפר ולדיסק הבלם" loading="lazy"></div>
 <div class="copy">
 <div class="status"><i>02</i> מכניקה · מעבדה אינטראקטיבית</div>
 <h2><a href="hydro-lab-project/"><bdi>HYDRO / LAB</bdi></a></h2>
@@ -87,7 +75,7 @@ header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}
 <div class="actions"><a class="primary" href="hydro-lab-project/">לעמוד הפרויקט ←</a><a href="hydro-lab/">ללומדה ישירות</a></div>
 </div></article>
 <article class="feature numbers">
-<img src="gallery/read-between-the-numbers.jpg" width="1120" height="508" alt="שמונת מסכי הלומדה, מהפתיחה דרך הניסויים ועד למסך הסיום" loading="lazy">
+<div class="feature-art"><img src="gallery/read-between-the-numbers.jpg" width="1120" height="508" alt="שמונת מסכי הלומדה, מהפתיחה דרך הניסויים ועד למסך הסיום" loading="lazy"></div>
 <div class="copy">
 <div class="status"><i>03</i> אוריינות נתונים · לומדה אינטראקטיבית</div>
 <h2><a href="read-between-the-numbers-project/">לקרוא בין המספרים</a></h2>
