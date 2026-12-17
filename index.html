@@ -1,126 +1,71 @@
 <!doctype html>
 <html lang="he" dir="rtl">
+<head><link rel="icon" href="studio.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learning Studio — משי מלכין | תעלומת דליפת המידע</title>
-<meta name="description" content="משחק חקירה אינטראקטיבי בעברית. בדקו מייל חשוד, תשאלו עדים וחברו ראיות כדי לגלות כיצד דלף מסמך רגיש.">
+<title>משי מלכין | Learning Studio</title>
+<meta name="description" content="תיק עבודות של משי מלכין בעיצוב למידה אינטראקטיבית. שחקו בלומדות וגלו את תהליך הפיתוח מאחורי כל חוויה.">
 <meta property="og:image" content="https://meshimalkin.github.io/learning-studio/cover.png">
-<link rel="icon" href="human-error/icons/case.png">
 <style>
-@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-400-normal-CVTJgQVK.woff2)}
-@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-900-normal-C2xjWvXw.woff2);font-weight:900}
+@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-400-normal-CVTJgQVK.woff2);font-display:swap}
+@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-900-normal-C2xjWvXw.woff2);font-weight:900;font-display:swap}
 *{box-sizing:border-box}
-body{background:#080e1c;color:#fff8ec;margin:0;font:18px H,Arial,sans-serif;--gold:#ffc45b}
-a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
-button{border:0;background:none;padding:0}
-a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
-header,footer,section{width:min(89%,1340px);margin:auto}
-header,footer,.actions,nav,.logo,.bar{display:flex;align-items:center}
-header,footer,.bar{justify-content:space-between}
-header{height:84px;direction:ltr}
-.logo{gap:10px;letter-spacing:-1px;font:bold 23px Arial}
-.logo svg{width:35px}
-nav{gap:32px;font-size:16px;direction:rtl;color:#dddfea}
-nav a:hover,button:hover,.bar a:hover{color:var(--gold)}
-.hero{position:relative;isolation:isolate;background:#080f21;min-height:clamp(535px,46vw,730px);display:flex;align-items:center;border-block:1px solid #ffffff14}
-.hero img{position:absolute;inset:0 auto 0 0;height:100%;width:81%;object-fit:cover;object-position:left center;z-index:-2;mask-image:linear-gradient(90deg,black 60%,transparent)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080e1c 0%,transparent 16%);z-index:-1}
-.copy{width:46%;padding-block:48px 66px}
-.eyebrow{color:var(--gold);display:flex;align-items:center;gap:12px;font-size:16px}
-.eyebrow:before{content:"";background:currentColor;width:36px;height:2px}
+body{margin:0;background:#080e1c;color:#fff9ed;font:18px H,Arial,sans-serif;--gold:#ffc45b}
+header,main,footer{width:min(89%,1220px);margin:auto}
+header,footer,.actions,.brand,.status,.intro{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:24px 0;color:#d1d7e3;font-size:16px}
+header{border-bottom:1px solid #293140}
+.brand{gap:10px;color:white;font:bold 22px Arial;letter-spacing:-.8px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid white;outline-offset:5px}
+a:hover{color:var(--gold)}
 h1,h2,p{margin:0}
-h1{font-size:clamp(64px,6.6vw,105px);letter-spacing:-.055em;font-weight:900;line-height:1.01;margin:22px 0}
+.intro{padding:clamp(38px,5vw,78px) 0;gap:6%}
+h1{font-size:clamp(44px,5.4vw,80px);line-height:1.06;letter-spacing:-.05em}
 h1 span{color:var(--gold)}
-p{color:#c5ccda;line-height:1.6;font-size:clamp(17px,1.4vw,22px);max-width:43ch}
-.actions{gap:26px;margin-top:32px;flex-wrap:wrap}
-.play{display:inline-flex;background:var(--gold);color:#161525;padding:15px 29px;align-items:center;gap:14px;border-radius:12px;font-weight:900;font-size:20px;transition:transform .2s}
-.play:hover{background:#ffda89;transform:translateY(-2px)}
-.actions button{display:flex;gap:9px;align-items:center;font-size:16px}
-.bar{margin-bottom:24px}
-h2{font-size:clamp(27px,2.4vw,40px);letter-spacing:-.04em;font-weight:900}
-#inside{padding:42px 0 65px}
-.bar a{color:var(--gold);font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.grid button{text-align:right;font-size:20px}
-.grid b{color:var(--gold);margin-left:10px;font:14px monospace}
-.grid img{width:100%;border-radius:14px;display:block;margin-bottom:13px;transition:transform .22s}
-.grid button:hover img{transform:translateY(-4px)}
-#about{border-top:1px solid #343b48;padding-block:clamp(42px,6vw,90px);display:grid;grid-template-columns:40% 1fr;gap:8%}
-#story{font-size:clamp(36px,4.3vw,66px);line-height:1.08;letter-spacing:-.035em;margin:18px 0 22px}
-#story span,#next{color:var(--gold)}
-#about p{max-width:60ch;font-size:clamp(17px,1.32vw,20px);line-height:1.7}
-.decisions{counter-reset:step}
-.decisions h3{font-size:clamp(21px,1.8vw,28px);margin:32px 0 6px;line-height:1.3}
-.decisions h3:first-child{margin-top:0}
-.decisions h3:before{counter-increment:step;content:counter(step,decimal-leading-zero);color:var(--gold);font:16px monospace;margin-left:14px}
-.sample{margin-top:18px;padding:4px 20px 16px;background:#111c30;border-inline-start:3px solid var(--gold)}
-.sample div{display:flex;align-items:center;justify-content:space-between;color:#bdc9dc;font-size:16px}
-#next{min-height:44px}#next:hover{text-decoration:underline}
-#about #clue{color:#fff8ec;line-height:1.45;min-height:2.9em}
-@media(max-width:760px){#about{gap:32px}#story br{display:none}#about #clue{min-height:4.35em}}
-footer{padding:24px 0 38px;color:#acb6cc;font-size:15px;border-top:1px solid #343b48}
-dialog{color:white;padding:0;background:none;border:none;max-width:94vw}
-dialog::backdrop{background:#040915ec}
-dialog img{display:block;max-width:93vw;max-height:78vh}
-dialog button{font-size:19px;padding:10px}
-@media(min-width:761px) and (max-width:1150px){.hero img{mask-image:linear-gradient(90deg,black 39%,transparent 76%)}}@media(max-width:760px){
-header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15px;font-size:14px}
-.hero{display:block;padding-top:65vw}.hero img{width:100%;height:79vw;object-position:left top;mask-image:linear-gradient(black 64%,transparent)}
-.copy{width:100%;padding:0 0 42px}h1{font-size:clamp(52px,13vw,70px);margin:14px 0}.actions{gap:18px;margin-top:22px}.play{padding:13px 19px;font-size:18px}
-.grid,#about{grid-template-columns:1fr}.grid{gap:30px}#inside{padding:28px 0 44px}.bar a{font-size:14px}
-}
- .copy p{font-size:clamp(17px,1.33vw,21px);max-width:46ch;text-wrap:pretty}
-.copy .lead{color:#fff8ec;margin-bottom:13px;font-size:clamp(19px,1.55vw,24px);line-height:1.45}
-@media(min-width:761px) and (max-width:1050px){.copy{width:50%;padding-block:36px}h1{font-size:6.8vw}.hero img{mask-image:linear-gradient(90deg,black 30%,transparent 66%)}}
-@media(max-width:760px){.hero{padding-top:57vw}.hero img{mask-image:linear-gradient(black 48%,transparent 85%)}.actions{gap:16px}.actions button{font-size:14px}nav{gap:10px;font-size:13px}.logo{font-size:16px}}
-@media(max-width:410px){header{height:60px}.logo{font-size:15px}nav{font-size:12px}}@media(max-width:365px){header{flex-direction:column;justify-content:center;gap:5px;height:80px}}
-</style>
-<header><a class="logo" href="./"><svg viewBox="0 0 40 40" fill="#ffc45b" aria-hidden="true"><path d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z"/><path d="M15 13L27 20L15 27Z" fill="#101628"/></svg>Learning Studio</a><nav><a href="#inside">הצצה למשחק</a><a href="#about">מאחורי המשחק</a></nav></header>
+.intro p{width:44%;max-width:42ch;font-size:clamp(18px,1.55vw,23px);line-height:1.6;color:#cbd2de;text-wrap:pretty}
+.feature{position:relative;isolation:isolate;background:#080f21;border:1px solid #293650;border-radius:24px;overflow:hidden}
+.feature img{position:absolute;left:0;top:0;height:100%;width:63%;object-fit:cover;object-position:left top;mask-image:linear-gradient(90deg,black 63%,transparent);z-index:-1}
+.copy{width:50%;padding:clamp(32px,4.2vw,70px) 4.6% clamp(32px,4.2vw,70px) 0}
+.status{justify-content:flex-start;gap:10px;color:#d3dce9;font-size:16px}
+.status i{color:var(--gold);font:600 15px monospace;border-left:1px solid #566079;padding-left:12px}
+h2{font-size:clamp(34px,3.7vw,57px);letter-spacing:-.04em;line-height:1.1;margin:20px 0 14px}
+.copy p{color:#cbd2de;max-width:39ch;font-size:clamp(17px,1.4vw,21px);line-height:1.6}
+.actions{justify-content:flex-start;gap:24px;margin-top:30px;flex-wrap:wrap;font-size:17px}
+.actions a{padding:12px 0}
+.actions .primary{background:var(--gold);color:#10172a;font-weight:900;padding:14px 24px;border-radius:10px}
+.primary:hover{background:#ffda92}
+.upcoming{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 60px}
+.future{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-radius:20px;background:#13293a;color:#92dfdb;overflow:hidden}
+.future:last-child{background:#24213d;color:#c1acf8}
+.future svg{width:44%;height:auto}
+.future b{display:block;font-size:clamp(22px,2.2vw,34px);color:#f9f6f0;margin-top:6px}
+.future small{font:16px monospace}
+footer{border-top:1px solid #293140}
+@media(max-width:980px){.copy{width:55%}.feature img{width:71%;mask-image:linear-gradient(90deg,black 38%,transparent 77%)}.actions{gap:14px}.actions .primary{padding:12px 16px}.intro{gap:3%}}
+@media(max-width:760px){
+header{font-size:14px}.brand{font-size:18px}.intro{display:block;padding:32px 0}.intro p{width:100%;margin-top:14px}.copy{width:100%;padding:0 6% 28px}.feature img{position:relative;display:block;width:100%;height:62vw;mask-image:linear-gradient(black 67%,transparent);margin-bottom:-5vw}.upcoming{grid-template-columns:1fr;gap:14px;margin:14px 0 32px}.future svg{max-width:165px}.actions{margin-top:20px;font-size:16px;gap:8px 18px}.future{padding-block:12px}.status{font-size:14px}h2{margin-top:14px;font-size:32px}.intro h1{font-size:clamp(35px,9vw,52px)}footer{font-size:14px}}
+</style></head>
+<body>
+<header><span>משי מלכין</span><span class="brand" dir="ltr"><svg width="30" viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffc45b" fill-rule="evenodd" d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z M15 13L27 20L15 27Z"/></svg>Learning Studio</span></header>
 <main>
-<div class="hero"><img src="cover.png" alt="" fetchpriority="high">
-<section><div class="copy">
-<div class="eyebrow">לומדה חווייתית לאבטחת מידע</div>
-<h1>תעלומת<br><span>דליפת המידע</span></h1>
-<p class="lead">יצרתי את המשחק לעובדות ולעובדים בארגונים כדי לתרגל זיהוי של ניסיונות התחזות (פישינג).</p>
-<p>מסמך רגיש דלף מחשבון של עובד חדש. בתפקיד הבלשים, תבדקו מיילים, תשאלו עדים ותחברו בין הראיות כדי לגלות איך זה קרה ואיך להגיב לבקשה דחופה בפעם הבאה.</p>
-<div class="actions"><a class="play" href="human-error/"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M1 1Q1 0 3 1L16 9Q17 10 16 11L3 19Q1 20 1 18Z"/></svg>התחילו בחקירה</a>
-<button id="copy"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-3 3a4.2 4.2 0 0 0 6 6l3-3M16 14l3-3a4.2 4.2 0 0 0-6-6l-3 3"/></svg><span aria-live="polite">העתקת קישור למשחק</span></button></div>
-</div></section></div>
-<section id="inside"><div class="bar"><h2>מתוך החקירה</h2><a href="human-error/">למשחק המלא ←</a></div>
-<div class="grid">
-<button><img src="gallery/03-inbox.png" alt="תיבת המייל של רועי"><b>01</b>בדיקת ההודעות</button>
-<button><img src="gallery/02-suspects.png" alt="ארבעת החשודים במשרד"><b>02</b>תשאול החשודים</button>
-<button><img src="gallery/07-evidence.png" alt="לוח הראיות"><b>03</b>חיבור הראיות</button>
-</div></section>
-<section id="about" aria-labelledby="story">
-<div><div class="eyebrow">מאחורי המשחק · משי מלכין</div>
-<h2 id="story">למה דווקא<br> <span>חקירה בלשית?</span></h2>
-<p>רציתי שהשחקנים ירגישו לרגע כמה קל לסמוך על מייל מאדם מוכר. לכן בניתי את התסריט מהסוף. מסמך רגיש כבר דלף, ועכשיו צריך לגלות באיזה רגע אפשר היה לעצור את זה.</p>
-</div>
-<div class="decisions">
-<h3>תסריט שבנוי על פער בין עדויות</h3>
-<p>כתבתי את החקירה סביב שתי נקודות מבט. רועי קיבל בקשה דחופה שנראתה כאילו הגיעה מדני מהתמיכה. כשמציגים לדני את ההודעה, מתעוררת שאלה חדשה. אם השם נראה מוכר, מה עוד כדאי לבדוק?</p>
-<h3>איך מנגישים מושג טכני?</h3>
-<p>כדי להסביר מהו דומיין, ביקשתי מהשחקנים להשוות את החלק שאחרי הסימן @ בכתובת השולח לזה שבכתובת הארגונית. במחברת הבלש בניתי שלוש רמות של עזרה שמתעדכנות לפי הראיות שכבר נאספו. אפשר לעצור ברגע שהכיוון ברור.</p>
-<div class="sample"><div><span id="count">רמז 1 מתוך 3</span><button id="next">לרמז הבא ←</button></div><p aria-live="polite" id="clue">מי באמת שלח את המייל?</p></div>
-<h3>מהחקירה לתיבת המייל בעבודה</h3>
-<p>בסיום, השחקנים מסדרים את האירועים לפי הזמן ובוחרים איך לעצור את הדליפה. כך הם מתרגלים החלטה שיוכלו לקבל גם בעבודה — לבדוק את כתובת השולח, לאמת את הבקשה בערוץ רשמי ולדווח על ההודעה החשודה.</p>
-</div></section>
-</main>
-<footer><span dir="ltr">Learning Studio · Meshi Malkin</span><a href="#">חזרה למעלה ↑</a></footer>
-<dialog aria-label="תמונת משחק"><button autofocus>✕ סגירה</button><img alt=""></dialog>
-<script>
-const hints=['מי באמת שלח את המייל?', 'השם שמופיע ליד ההודעה הוא רק חלק מהסיפור.', 'בתיבת המייל, פתחו את ההודעה הדחופה ובדקו מה כתוב אחרי הסימן @ בכתובת השולח.'];
-let step=0;
-document.querySelector('#next').onclick=function(){
- step=(step+1)%3;
- document.querySelector('#count').textContent='רמז '+(step+1)+' מתוך 3';
- document.querySelector('#clue').textContent=hints[step];
- this.textContent=step===2?'לרמז הראשון ←':'לרמז הבא ←';
-};
-const modal=document.querySelector('dialog');
-document.querySelectorAll('.grid button').forEach(button=>button.onclick=()=>{const img=button.querySelector('img');modal.querySelector('img').src=img.src;modal.querySelector('img').alt=img.alt;modal.showModal()});
-modal.onclick=()=>modal.close();
-const copy=document.querySelector('#copy');
-copy.onclick=async()=>{const url=document.querySelector('.play').href;try{await navigator.clipboard.writeText(url);copy.querySelector('span').textContent='הקישור הועתק';setTimeout(()=>copy.querySelector('span').textContent='העתקת קישור למשחק',2400)}catch{prompt('קישור למשחק',url)}}
-</script></html>
+<div class="intro"><h1>למידה דרך<br><span>משחק וסיפור</span></h1>
+<p>אני משי מלכין, מעצבת חוויות למידה אינטראקטיביות. כאן אפשר לשחק ולגלות איך הפכתי מטרות למידה לדמויות, לתרחישים ולהחלטות שהשחקנים מקבלים בעצמם.</p></div>
+<section aria-label="הלומדות שלי">
+<article class="feature">
+<img src="cover.png" alt="בלש בוחן מעטפה בזכוכית מגדלת" fetchpriority="high">
+<div class="copy">
+<div class="status"><i>01</i> אבטחת מידע · משחק חקירה</div>
+<h2><a href="the-human-error/">תעלומת דליפת המידע</a></h2>
+<p>מסמך רגיש דלף. מי שלח את המייל שהתחיל הכול? במשחק לעובדי ארגונים חוקרים עדים, מחברים ראיות ולומדים לזהות ניסיונות התחזות.</p>
+<div class="actions"><a class="primary" href="the-human-error/">לעמוד הפרויקט ←</a><a href="human-error/">למשחק ישירות</a></div>
+</div></article>
+<div class="upcoming">
+<article class="future"><div><small>02</small><b>לומדה נוספת</b>בקרוב</div>
+<svg viewBox="0 0 220 140" fill="none" aria-hidden="true"><path d="M0 104C86 158 108 68 54 86S65 158 115 78" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/><path fill="#37939d" d="M60 49L200 14L106 118L103 77Z"/><path fill="#c4faf0" d="M60 49L200 14L103 77Z"/><path fill="#60cbc5" d="M200 14L155 109L113 82Z"/><path fill="#1d6571" d="M106 118L113 82L131 94Z"/></svg></article>
+<article class="future"><div><small>03</small><b>לומדה נוספת</b>בקרוב</div>
+<svg viewBox="0 0 220 140" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-dasharray="4 5" d="M6 86L109 136L212 86L109 36Z"/><path fill="#67529f" d="M36 86L109 51L182 86L109 121Z"/><path fill="#9b83e6" d="M36 64L109 29L182 64L109 99Z"/><path fill="#dfd5ff" d="M36 42L109 7L182 42L109 77Z"/><path fill="#745bc1" d="M95 27L136 42L95 56Z"/></svg></article>
+</div></section></main>
+<footer><span dir="ltr">Meshi Malkin</span><a href="#">חזרה למעלה ↑</a></footer>
+<script>if(['#about','#inside'].includes(location.hash))location.replace('the-human-error/'+location.hash)</script>
+</body></html>
