@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning Studio — משי מלכין | תעלומת דליפת המידע</title>
+<meta name="description" content="משחק חקירה אינטראקטיבי בעברית. בדקו מייל חשוד, תשאלו עדים וחברו ראיות כדי לגלות כיצד דלף מסמך רגיש.">
+<meta property="og:image" content="https://meshimalkin.github.io/learning-studio/cover.png">
+<link rel="icon" href="human-error/icons/case.png">
+<style>
+@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-400-normal-CVTJgQVK.woff2)}
+@font-face{font-family:H;src:url(human-error/assets/heebo-hebrew-900-normal-C2xjWvXw.woff2);font-weight:900}
+*{box-sizing:border-box}
+body{background:#080e1c;color:#fff8ec;margin:0;font:18px H,Arial,sans-serif;--gold:#ffc45b}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:5px}
+header,footer,section{width:min(89%,1340px);margin:auto}
+header,footer,.actions,nav,.logo,.bar{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+header{height:84px;direction:ltr}
+.logo{gap:10px;letter-spacing:-1px;font:bold 23px Arial}
+.logo svg{width:35px}
+nav{gap:32px;font-size:16px;direction:rtl;color:#dddfea}
+nav a:hover,button:hover,.bar a:hover{color:var(--gold)}
+.hero{position:relative;isolation:isolate;background:#080f21;min-height:clamp(535px,46vw,730px);display:flex;align-items:center;border-block:1px solid #ffffff14}
+.hero img{position:absolute;inset:0 auto 0 0;height:100%;width:81%;object-fit:cover;object-position:left center;z-index:-2;mask-image:linear-gradient(90deg,black 60%,transparent)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080e1c 0%,transparent 16%);z-index:-1}
+.copy{width:46%;padding-block:48px 66px}
+.eyebrow{color:var(--gold);display:flex;align-items:center;gap:12px;font-size:16px}
+.eyebrow:before{content:"";background:currentColor;width:36px;height:2px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(64px,6.6vw,105px);letter-spacing:-.055em;font-weight:900;line-height:1.01;margin:22px 0}
+h1 span{color:var(--gold)}
+p{color:#c5ccda;line-height:1.6;font-size:clamp(17px,1.4vw,22px);max-width:43ch}
+.actions{gap:26px;margin-top:32px;flex-wrap:wrap}
+.play{display:inline-flex;background:var(--gold);color:#161525;padding:15px 29px;align-items:center;gap:14px;border-radius:12px;font-weight:900;font-size:20px;transition:transform .2s}
+.play:hover{background:#ffda89;transform:translateY(-2px)}
+.actions button{display:flex;gap:9px;align-items:center;font-size:16px}
+.bar{margin-bottom:24px}
+h2{font-size:clamp(27px,2.4vw,40px);letter-spacing:-.04em;font-weight:900}
+#inside{padding:42px 0 65px}
+.bar a{color:var(--gold);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid button{text-align:right;font-size:20px}
+.grid b{color:var(--gold);margin-left:10px;font:14px monospace}
+.grid img{width:100%;border-radius:14px;display:block;margin-bottom:13px;transition:transform .22s}
+.grid button:hover img{transform:translateY(-4px)}
+#about{border-top:1px solid #343b48;padding-block:44px;display:grid;grid-template-columns:1fr 2fr;gap:16px}
+#about p{max-width:62ch}
+footer{padding:24px 0 38px;color:#acb6cc;font-size:15px;border-top:1px solid #343b48}
+dialog{color:white;padding:0;background:none;border:none;max-width:94vw}
+dialog::backdrop{background:#040915ec}
+dialog img{display:block;max-width:93vw;max-height:78vh}
+dialog button{font-size:19px;padding:10px}
+@media(min-width:761px) and (max-width:1150px){.hero img{mask-image:linear-gradient(90deg,black 39%,transparent 76%)}}@media(max-width:760px){
+header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15px;font-size:14px}
+.hero{display:block;padding-top:65vw}.hero img{width:100%;height:79vw;object-position:left top;mask-image:linear-gradient(black 64%,transparent)}
+.copy{width:100%;padding:0 0 42px}h1{font-size:clamp(52px,13vw,70px);margin:14px 0}.actions{gap:18px;margin-top:22px}.play{padding:13px 19px;font-size:18px}
+.grid,#about{grid-template-columns:1fr}.grid{gap:30px}#inside{padding:28px 0 44px}.bar a{font-size:14px}
+}
+</style>
+<header><a class="logo" href="./"><svg viewBox="0 0 40 40" fill="#ffc45b" aria-hidden="true"><path d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z"/><path d="M15 13L27 20L15 27Z" fill="#101628"/></svg>Learning Studio</a><nav><a href="#inside">הצצה למשחק</a><a href="#about">אודות</a></nav></header>
+<main>
+<div class="hero"><img src="cover.png" alt="" fetchpriority="high">
+<section><div class="copy">
+<div class="eyebrow">משחק חקירה · אבטחת מידע</div>
+<h1>תעלומת<br><span>דליפת המידע</span></h1>
+<p>מסמך רגיש דלף מחשבון של עובד חדש. מי שלח את המייל שהתחיל הכול? תשאלו עדים, בדקו את ההודעות וחברו בין הראיות כדי לפענח את התיק.</p>
+<div class="actions"><a class="play" href="human-error/"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M1 1Q1 0 3 1L16 9Q17 10 16 11L3 19Q1 20 1 18Z"/></svg>התחילו בחקירה</a>
+<button id="copy"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-3 3a4.2 4.2 0 0 0 6 6l3-3M16 14l3-3a4.2 4.2 0 0 0-6-6l-3 3"/></svg><span aria-live="polite">העתקת קישור למשחק</span></button></div>
+</div></section></div>
+<section id="inside"><div class="bar"><h2>מתוך החקירה</h2><a href="human-error/">למשחק המלא ←</a></div>
+<div class="grid">
+<button><img src="gallery/03-inbox.png" alt="תיבת המייל של רועי"><b>01</b>בדיקת ההודעות</button>
+<button><img src="gallery/02-suspects.png" alt="ארבעת החשודים במשרד"><b>02</b>תשאול החשודים</button>
+<button><img src="gallery/07-evidence.png" alt="לוח הראיות"><b>03</b>חיבור הראיות</button>
+</div></section>
+<section id="about"><h2>על הסטודיו</h2><p>אני משי מלכין, מעצבת חוויות למידה אינטראקטיביות. במשחק הזה מתרגלים איך לזהות ניסיון התחזות, לבדוק בקשה דחופה ולדווח עליה בבטחה. המשחק בעברית ופועל ישירות בדפדפן.</p></section>
+</main>
+<footer><span dir="ltr">Learning Studio · Meshi Malkin</span><a href="#">חזרה למעלה ↑</a></footer>
+<dialog aria-label="תמונת משחק"><button autofocus>✕ סגירה</button><img alt=""></dialog>
+<script>
+const modal=document.querySelector('dialog');
+document.querySelectorAll('.grid button').forEach(button=>button.onclick=()=>{const img=button.querySelector('img');modal.querySelector('img').src=img.src;modal.querySelector('img').alt=img.alt;modal.showModal()});
+modal.onclick=()=>modal.close();
+const copy=document.querySelector('#copy');
+copy.onclick=async()=>{const url=document.querySelector('.play').href;try{await navigator.clipboard.writeText(url);copy.querySelector('span').textContent='הקישור הועתק';setTimeout(()=>copy.querySelector('span').textContent='העתקת קישור למשחק',2400)}catch{prompt('קישור למשחק',url)}}
+</script></html>
