@@ -1,0 +1,25 @@
+body { background: #080e1c; --accent: #a9b7ff; }
+.hero { background: #10172a; border-color: #293650; }
+.hero > img { width: 53%; height: auto; top: 50%; left: 3%; transform: translateY(-50%); object-fit: contain; mask-image: none; }
+.copy { width: 43%; }
+.copy h1 { font-size: clamp(38px, 4.2vw, 66px); }
+.play:hover { background: #d4dcff; }
+.plates img { border-color: #405075; }
+.story, footer { border-color: #293650; }
+@media (max-width: 900px) {
+  .copy h1 { font-size: clamp(29px, 4.2vw, 46px); }
+}
+@media (max-width: 760px) {
+  .hero > img { display: block; width: 100%; height: auto; transform: none; }
+  .copy { width: 100%; padding-top: 24px; }
+  .copy h1 { font-size: clamp(32px, 8.4vw, 54px); }
+}
+@media (max-width: 360px) {
+  nav { gap: 8px; font-size: 12px; }
+}
+.screenshot { width: min(95vw, 1440px); max-width: none; max-height: 94dvh; border: 1px solid #405075; padding: 12px; color: inherit; background: #080e1c; }
+.screenshot::backdrop { background: rgb(8 14 28 / .84); }
+.screenshot form { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.screenshot button { min-height: 44px; padding: 0 16px; color: inherit; background: transparent; border: 1px solid #405075; border-radius: 6px; font: inherit; cursor: pointer; }
+.screenshot button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.screenshot img { display: block; width: 100%; height: auto; max-height: calc(94dvh - 82px); object-fit: contain; }

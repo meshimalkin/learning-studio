@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Between The Numbers | Learning Studio</title>
+<meta name="description" content="מבט לתוך הלומדה האינטראקטיבית של משי מלכין על קריאת נתונים וקבלת החלטות.">
+<meta property="og:image" content="https://meshimalkin.github.io/learning-studio/read-between-the-numbers-project/welcome.png">
+<link rel="icon" href="../studio.svg">
+<link rel="stylesheet" href="../hydro-lab-project/project.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../" dir="ltr"><img src="../studio.svg" width="30" height="30" alt="">Learning Studio</a>
+  <nav aria-label="ניווט בעמוד הפרויקט"><a href="#inside">מתוך הלומדה</a><a href="#design">עיצוב הלמידה</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="welcome.png" width="1440" height="810" alt="מסך הפתיחה של הלומדה עם כותרת שחורה וארבע עמודות כחולות" fetchpriority="high">
+    <div class="inner"><div class="copy">
+      <p class="tag">אוריינות נתונים · עיצוב למידה אינטראקטיבית</p>
+      <h1 lang="en" dir="ltr">READ BETWEEN<br>THE NUMBERS</h1>
+      <h2>מה כדאי לבדוק לפני שמחליטים לפי גרף?</h2>
+      <p>בניתי לומדה למי שקוראים גרפים ודוחות ורוצים לדעת אילו שאלות לשאול. בחמישה ניסויים מזיזים פקדים, בודקים מה משתנה בגרף ומגלים איך צירים, הקשר, ממוצעים, מתאמים ומדגמים משפיעים על הסיפור שמספרים הנתונים.</p>
+      <div class="actions"><a class="play" href="../read-between-the-numbers/">לכניסה ללומדה ←</a><span>6 פרקים · בקצב אישי · באנגלית</span></div>
+    </div></div>
+  </section>
+  <section class="inner" id="inside">
+    <h2>מתוך הלומדה</h2>
+    <div class="plates">
+      <figure>
+        <a href="perspective.png" aria-label="הגדלת צילום המסך של ניסוי ציר הגרף"><img src="perspective.png" width="1440" height="810" loading="lazy" alt="גרף השוואת ביצועים אחרי הזזת בסיס הציר לאפס, עם חישוב צמיחה של 11.1 אחוז"></a>
+        <figcaption><h3>כמה באמת גדלנו?</h3><p>מזיזים את בסיס הציר ורואים את העמודות משתנות בזמן ששני הערכים עצמם נשארים קבועים.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="average.png" aria-label="הגדלת צילום המסך של ניסוי השכר"><img src="average.png" width="1440" height="810" loading="lazy" alt="נקודות שכר בשתי חברות עם ממוצע זהה וחציון שונה"></a>
+        <figcaption><h3>מה מסתתר מאחורי הממוצע?</h3><p>משנים את פיזור השכר ועוקבים אחר העובדים, הממוצע והחציון באותו גרף.</p></figcaption>
+      </figure>
+      <figure>
+        <a href="decision.png" aria-label="הגדלת צילום המסך של אתגר העבודה מרחוק"><img src="decision.png" width="1440" height="810" loading="lazy" alt="דוח העבודה מרחוק ובו גרף פריון וגרף ביצועים שנפתח לטווח שנתי"></a>
+        <figcaption><h3>איזו החלטה הנתונים מצדיקים?</h3><p>בוחנים חמש ראיות בדוח בדיוני על עבודה מרחוק ומקבלים משוב על ההחלטה.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="inner story" id="design">
+    <div><p class="tag">עיצוב הלמידה · משי מלכין</p><h2>קודם להתנסות,<br>אחר כך להסיק</h2></div>
+    <div>
+      <h3>הגרף מגיב לפני שמופיע ההסבר</h3>
+      <p>רציתי שיראו איך קריאה ראשונה משתנה בעקבות פעולה אחת. למשל, בניסוי הראשון אפשר להוריד את בסיס הציר עד לאפס. העמודות משתנות באותו מקום, ורק אז מופיע ההסבר על הצמיחה בפועל.</p>
+      <h3>להשתמש במה שגילינו</h3>
+      <p>באתגר הסיום מחליטים אם להרחיב מדיניות עבודה מרחוק. אפשר לבחור, לעיין בראיות ולשנות את ההחלטה. כך כלי הקריאה מהפרקים הקודמים עוזרים לזהות איזה מידע עדיין חסר.</p>
+      <a class="play" href="../read-between-the-numbers/">להתנסות בלומדה ←</a>
+    </div>
+  </section>
+</main>
+<footer><a href="../">→ לכל הלומדות</a><a href="#">חזרה למעלה ↑</a></footer>
+<dialog class="screenshot" aria-label="צילום מסך מוגדל">
+  <form method="dialog"><button type="submit">סגירה</button></form>
+  <img src="welcome.png" alt="">
+</dialog>
+<script>
+  const viewer = document.querySelector('.screenshot');
+  const preview = viewer.querySelector('img');
+  let opener;
+  document.querySelector('.plates').addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    preview.src = link.href;
+    preview.alt = link.querySelector('img').alt;
+    viewer.showModal();
+  });
+  viewer.addEventListener('close', () => opener?.focus());
+</script>
+</body>
+</html>
