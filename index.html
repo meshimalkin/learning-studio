@@ -69,14 +69,20 @@ header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15p
 .copy{width:100%;padding:0 0 42px}h1{font-size:clamp(52px,13vw,70px);margin:14px 0}.actions{gap:18px;margin-top:22px}.play{padding:13px 19px;font-size:18px}
 .grid,#about{grid-template-columns:1fr}.grid{gap:30px}#inside{padding:28px 0 44px}.bar a{font-size:14px}
 }
+ .copy p{font-size:clamp(17px,1.33vw,21px);max-width:46ch;text-wrap:pretty}
+.copy .lead{color:#fff8ec;margin-bottom:13px;font-size:clamp(19px,1.55vw,24px);line-height:1.45}
+@media(min-width:761px) and (max-width:1050px){.copy{width:50%;padding-block:36px}h1{font-size:6.8vw}.hero img{mask-image:linear-gradient(90deg,black 30%,transparent 66%)}}
+@media(max-width:760px){.hero{padding-top:57vw}.hero img{mask-image:linear-gradient(black 48%,transparent 85%)}.actions{gap:16px}.actions button{font-size:14px}nav{gap:10px;font-size:13px}.logo{font-size:16px}}
+@media(max-width:410px){header{height:60px}.logo{font-size:15px}nav{font-size:12px}}@media(max-width:365px){header{flex-direction:column;justify-content:center;gap:5px;height:80px}}
 </style>
 <header><a class="logo" href="./"><svg viewBox="0 0 40 40" fill="#ffc45b" aria-hidden="true"><path d="M2 7Q2 1 8 4L32 17Q38 20 32 23L8 36Q2 39 2 33Z"/><path d="M15 13L27 20L15 27Z" fill="#101628"/></svg>Learning Studio</a><nav><a href="#inside">הצצה למשחק</a><a href="#about">מאחורי המשחק</a></nav></header>
 <main>
 <div class="hero"><img src="cover.png" alt="" fetchpriority="high">
 <section><div class="copy">
-<div class="eyebrow">משחק חקירה · אבטחת מידע</div>
+<div class="eyebrow">לומדה חווייתית לאבטחת מידע</div>
 <h1>תעלומת<br><span>דליפת המידע</span></h1>
-<p>מסמך רגיש דלף מחשבון של עובד חדש. מי שלח את המייל שהתחיל הכול? תשאלו עדים, בדקו את ההודעות וחברו בין הראיות כדי לפענח את התיק.</p>
+<p class="lead">יצרתי את המשחק לעובדות ולעובדים בארגונים כדי לתרגל זיהוי של ניסיונות התחזות (פישינג).</p>
+<p>מסמך רגיש דלף מחשבון של עובד חדש. בתפקיד הבלשים, תבדקו מיילים, תשאלו עדים ותחברו בין הראיות כדי לגלות איך זה קרה ואיך להגיב לבקשה דחופה בפעם הבאה.</p>
 <div class="actions"><a class="play" href="human-error/"><svg width="17" height="20" viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M1 1Q1 0 3 1L16 9Q17 10 16 11L3 19Q1 20 1 18Z"/></svg>התחילו בחקירה</a>
 <button id="copy"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-3 3a4.2 4.2 0 0 0 6 6l3-3M16 14l3-3a4.2 4.2 0 0 0-6-6l-3 3"/></svg><span aria-live="polite">העתקת קישור למשחק</span></button></div>
 </div></section></div>
@@ -88,7 +94,6 @@ header{height:66px}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{gap:15p
 </div></section>
 <section id="about" aria-labelledby="story">
 <div><div class="eyebrow">מאחורי המשחק · משי מלכין</div>
-<p style="margin:18px 0 32px">״תעלומת דליפת המידע״ היא לומדה חווייתית לאבטחת מידע שיצרתי עבור עובדות ועובדים בארגונים. המשתתפים נכנסים לתפקיד בלשים וחוקרים איך מסמך רגיש הגיע לידיים הלא נכונות. דרך בדיקת מיילים ותשאול דמויות הם לומדים לזהות ניסיונות התחזות (פישינג) ולבחור איך להגיב גם כשהבקשה נראית דחופה.</p>
 <h2 id="story">למה דווקא<br> <span>חקירה בלשית?</span></h2>
 <p>רציתי שהשחקנים ירגישו לרגע כמה קל לסמוך על מייל מאדם מוכר. לכן בניתי את התסריט מהסוף. מסמך רגיש כבר דלף, ועכשיו צריך לגלות באיזה רגע אפשר היה לעצור את זה.</p>
 </div>
