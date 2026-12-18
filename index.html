@@ -27,7 +27,7 @@ h1 span{color:var(--gold)}
 .feature{position:relative;isolation:isolate;background:#080f21;border:1px solid #293650;border-radius:24px;overflow:hidden}
 .feature-art{position:absolute;inset:0;mask-image:linear-gradient(to right,black 34%,rgb(0 0 0 / .2) 38%,transparent 44%);z-index:-1}
 .feature-art img{position:absolute;left:0;top:50%;display:block;width:auto;height:auto;max-width:48%;max-height:100%;transform:translateY(-50%)}
-.feature-art--detective img{max-width:64%}
+@media(min-width:761px){.feature-art--detective img{top:0;width:70%;height:100%;max-width:none;max-height:none;transform:none;object-fit:cover;object-position:left top}}
 .copy{width:50%;padding:clamp(32px,4.2vw,70px) 4.6% clamp(32px,4.2vw,70px) 0}
 .status{justify-content:flex-start;gap:10px;color:#d3dce9;font-size:16px}
 .status i{color:var(--gold);font:600 15px monospace;border-left:1px solid #566079;padding-left:12px}
